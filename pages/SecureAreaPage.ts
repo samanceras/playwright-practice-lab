@@ -8,7 +8,7 @@ export class SecureAreaPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.heading = page.getByRole('heading', { name: /Secure Area/ });
+    this.heading = page.getByRole('heading', { name: 'Secure Area', exact: true, level: 2 });
     this.logoutButton = page.getByRole('link', { name: 'Logout' });
   }
 
