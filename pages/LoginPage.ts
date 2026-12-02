@@ -1,27 +1,24 @@
-import { Page, Locator } from '@playwright/test';
+import { Locator, Page } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 export class LoginPage extends BasePage {
-private campoUsuario: Locator;
-private campoPassword: Locator;
-private botonLogin: Locator;
-readonly mensajeFlash: Locator;
+  protected readonly path = '/login';
+  readonly usernameInput: Locator;
+  readonly passwordInput: Locator;
+  readonly loginButton: Locator;
+  readonly flashMessage: Locator;
 
-constructor(page: Page) {
-super(page);
-this.campoUsuario = page.locator('#username');
-this.campoPassword = page.locator('#password');
-this.botonLogin = page.getByRole('button', { name: 'Login' });
-this.mensajeFlash = page.locator('#flash');
-}
+  constructor(page: Page) {
+    super(page);
+    this.usernameInput = page.locator('#username');
+    this.passwordInput = page.locator('#password');
+    this.loginButton = page.getByRole('button', { name: 'Login' });
+    this.flashMessage = page.locator('#flash');
+  }
 
-async abrir() {
-await this.navegarA('/login');
-}
-
-async iniciarSesion(usuario: string, password: string) {
-await this.campoUsuario.fill(usuario);
-await this.campoPassword.fill(password);
-await this.botonLogin.click();
-}
+  async login(username: string, password: string): Promise<void> {
+    await this.usernameInput.fill(username);
+    await this.passwordInput.fill(password);
+    await this.loginButton.click();
+  }
 }

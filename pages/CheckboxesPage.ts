@@ -1,27 +1,24 @@
-import { Page, Locator } from '@playwright/test';
+import { Locator, Page } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 export class CheckboxesPage extends BasePage {
-private checkboxes: Locator;
+  protected readonly path = '/checkboxes';
+  readonly checkboxes: Locator;
 
-constructor(page: Page) {
-super(page);
-this.checkboxes = page.locator('#checkboxes input[type="checkbox"]');
-}
+  constructor(page: Page) {
+    super(page);
+    this.checkboxes = page.locator('#checkboxes input[type="checkbox"]');
+  }
 
-async abrir() {
-await this.navegarA('/checkboxes');
-}
+  checkbox(index: number): Locator {
+    return this.checkboxes.nth(index);
+  }
 
-obtenerCheckbox(indice: number): Locator {
-return this.checkboxes.nth(indice);
-}
+  async check(index: number): Promise<void> {
+    await this.checkbox(index).check();
+  }
 
-async marcar(indice: number) {
-await this.obtenerCheckbox(indice).check();
-}
-
-async desmarcar(indice: number) {
-await this.obtenerCheckbox(indice).uncheck();
-}
+  async uncheck(index: number): Promise<void> {
+    await this.checkbox(index).uncheck();
+  }
 }
